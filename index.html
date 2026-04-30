@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Simulado Final: Agravo de Instrumento — Prof. Adriano Március de Souza</title>
+<link href="https://googleapis.com" rel="stylesheet">
+<style>
+ :root { --azul: #1a3a6e; --azul2: #2563eb; --azul3: #3b82f6; --ouro: #c9a84c; --ouro2: #f0c96a; --bg: #0d1b2a; --txt: #e8edf5; --txt2: #9db4cc; --verde: #22c55e; --verm: #ef4444; }
+ * { box-sizing: border-box; margin: 0; padding: 0; }
+ body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--txt); height: 100vh; overflow: hidden; cursor: none; }
+ #cursor { width: 14px; height: 14px; border: 2px solid var(--ouro); border-radius: 50%; position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9999; transition: transform .1s ease; mix-blend-mode: difference; }
+ #cursor.big { transform: scale(3); opacity: .5; }
+ #progress-bar { position: fixed; top: 0; left: 0; height: 3px; background: linear-gradient(90deg, var(--ouro), var(--azul3)); transition: width .4s ease; z-index: 100; width: 0%; }
+ .slide { display: none; position: absolute; inset: 0; flex-direction: column; justify-content: center; align-items: center; padding: 30px 60px; animation: slideIn .4s ease-out; }
+ .slide.active { display: flex; }
+ @keyframes slideIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+ .slide.capa { background: linear-gradient(145deg, #0a1628, #112240); }
+ .slide.pratica { background: linear-gradient(145deg, #0a1a0e, #0d1b2a); }
+ .badge { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 3px; color: var(--ouro); text-transform: uppercase; border: 1px solid rgba(201,168,76,.4); padding: 5px 15px; border-radius: 40px; margin-bottom: 10px; }
+ .capa-title { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 900; text-align: center; color: #fff; line-height: 1.2; }
+ .author { font-size: 14px; color: var(--ouro); margin-top: 10px; font-weight: 600; }
+ .slide-title { font-family: 'Playfair Display', serif; font-size: 24px; color: #fff; margin-bottom: 15px; }
+ .questao-box { background: rgba(37,99,235,0.08); border: 1px solid rgba(37,99,235,0.2); border-radius: 12px; padding: 20px; width: 100%; max-width: 850px; }
+ .caso-tag { color: var(--ouro); font-weight: 700; text-transform: uppercase; font-size: 11px; }
+ .q-enunciado { font-size: 14px; margin: 10px 0; line-height: 1.4; }
+ .q-opcao { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 10px; cursor: pointer; font-size: 13px; width: 100%; text-align: left; margin-bottom: 5px; color: var(--txt2); transition: 0.2s; }
+ .q-opcao:hover { border-color: var(--azul3); color: #fff; }
+ .q-opcao.certa { border-color: var(--verde); color: var(--verde); background: rgba(34,197,94,0.1); }
+ .q-opcao.errada { border-color: var(--verm); color: var(--verm); background: rgba(239,68,68,0.1); }
+ .q-feedback { margin-top: 10px; padding: 10px; border-radius: 8px; font-size: 12px; display: none; }
+ #nav { position: fixed; bottom: 15px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; background: rgba(13,27,42,0.9); padding: 8px 15px; border-radius: 50px; border: 1px solid rgba(255,255,255,0.1); z-index: 1000; }
+ .nav-btn { background: none; border: 1px solid rgba(255,255,255,0.2); color: #fff; width: 30px; height: 30px; border-radius: 50%; cursor: pointer; }
+ #slide-counter { font-family: 'DM Mono', monospace; font-size: 11px; min-width: 80px; text-align: center; }
+</style>
+</head>
+<body>
+<div id="cursor"></div>
+<div id="progress-bar"></div>
+
+<div class="slide capa active">
+    <div class="badge">Avaliação de Aprendizagem</div>
+    <div class="capa-title">Simulado Final: Agravo de Instrumento<br>Casos de Alta Complexidade</div>
+    <div class="author">Prof. Adriano Március de Souza</div>
+</div>
+
+<!-- QUESTÃO 1 -->
+<div class="slide pratica">
+    <div class="slide-header"><div class="slide-title">Questão 01: Retratação</div></div>
+    <div class="questao-box">
+        <span class="caso-tag">Cenário:</span>
+        <p class="q-enunciado">Após interpor o AI, o juiz de origem reconhece que se equivocou ao trancar o Recurso Ordinário por deserção e admite o recurso original. Como se chama esse efeito?</p>
+        <button class="q-opcao" onclick="responder(this,'errada','Devolutivo é o efeito de levar a matéria ao tribunal.')">A) Efeito Translativo.</button>
+        <button class="q-opcao" onclick="responder(this,'certa','Exato! O efeito regressivo permite ao juiz reformar sua própria decisão negativa.')">B) Efeito Regressivo (Juízo de Retratação).</button>
+        <button class="q-opcao" onclick="responder(this,'errada','Suspensivo impede a execução, o que não é o caso.')">C) Efeito Suspensivo Ope Legis.</button>
+        <div class="q-feedback"></div>
+    </div>
+</div>
+
+<!-- QUESTÃO 2 -->
+<div class="slide pratica">
+    <div class="slide-header"><div class="slide-title">Questão 02: Recuperação Judicial</div></div>
+    <div class="questao-box">
+        <span class="caso-tag">Cenário:</span>
+        <p class="q-enunciado">Uma empresa em Recuperação Judicial teve seu Recurso de Revista trancado. Qual o valor do depósito para o Agravo de Instrumento?</p>
+        <button class="q-opcao" onclick="responder(this,'errada','Recuperação judicial tem benefício integral.')">A) 50% do valor do depósito do RR.</button>
+        <button class="q-opcao" onclick="responder(this,'certa','Correto! Pela Reforma de 2017, empresas em recup. judicial são isentas de depósito.')">B) Isenta de depósito recursal.</button>
+        <button class="q-opcao" onclick="responder(this,'errada','ME/EPP pagam metade, recup. judicial é isenta.')">C) 25% do valor do depósito do RR.</button>
+        <div class="q-feedback"></div>
+    </div>
+</div>
+
+<!-- QUESTÃO 3 -->
+<div class="slide pratica">
+    <div class="slide-header"><div class="slide-title">Questão 03: Negativa Técnica no TST</div></div>
+    <div class="questao-box">
+        <span class="caso-tag">Cenário:</span>
+        <p class="q-enunciado">Um Ministro do TST nega monocraticamente o AI alegando 'intempestividade' (falha no prazo). Qual o recurso cabível desta decisão?</p>
+        <button class="q-opcao" onclick="responder(this,'certa','Correto! Se a falha é técnica (prazo), cabe Agravo Interno para o Colegiado.')">A) Agravo Interno (ou Regimental) para a Turma.</button>
+        <button class="q-opcao" onclick="responder(this,'errada','Irrecorrível apenas em caso de transcendência.')">B) Nenhum, a decisão é irrecorrível.</button>
+        <button class="q-opcao" onclick="responder(this,'errada','EDs não servem para reformar erro de prazo.')">C) Apenas Embargos de Declaração.</button>
+        <div class="q-feedback"></div>
+    </div>
+</div>
+
+<!-- QUESTÃO 4 -->
+<div class="slide pratica">
+    <div class="slide-header"><div class="slide-title">Questão 04: Dialeticidade</div></div>
+    <div class="questao-box">
+        <span class="caso-tag">Cenário:</span>
+        <p class="q-enunciado">O TRT negou o RR por 'falta de prequestionamento'. No Agravo de Instrumento, o advogado apenas repete as teses de mérito (horas extras), sem citar o prequestionamento. Qual o destino deste recurso?</p>
+        <button class="q-opcao" onclick="responder(this,'errada','O TST não supre falta de fundamentação.')">A) Será provido, pois o mérito é relevante.</button>
+        <button class="q-opcao" onclick="responder(this,'certa','Súmula 422 TST: o recurso deve atacar os fundamentos da decisão recorrida.')">B) Não será conhecido por falta de dialeticidade (Súmula 422).</button>
+        <button class="q-opcao" onclick="responder(this,'errada','A transcendência não salva erro técnico de fundamentação.')">C) Será convertido em diligência para correção.</button>
+        <div class="q-feedback"></div>
+    </div>
+</div>
+
+<!-- QUESTÃO 5 -->
+<div class="slide pratica">
+    <div class="slide-header"><div class="slide-title">Questão 05: Prazo em Dobro</div></div>
+    <div class="questao-box">
+        <span class="caso-tag">Cenário:</span>
+        <p class="q-enunciado">Um Município deseja agravar de instrumento de uma decisão que trancou seu Recurso Ordinário. Qual o prazo legal?</p>
+        <button class="q-opcao" onclick="responder(this,'errada','8 dias é o prazo simples.')">A) 8 dias úteis.</button>
+        <button class="q-opcao" onclick="responder(this,'certa','Fazenda Pública goza de prazo em dobro para recorrer (16 dias úteis).')">B) 16 dias úteis.</button>
+        <button class="q-opcao" onclick="responder(this,'errada','Prazos agora são apenas úteis na CLT.')">C) 16 dias corridos.</button>
+        <div class="q-feedback"></div>
+    </div>
+</div>
+<!-- QUESTÃO 6 -->
+<div class="slide pratica">
+    <div class="slide-header"><div class="slide-title">Questão 06: Transcendência Negativa</div></div>
+    <div class="questao-box">
+        <span class="caso-tag">Cenário:</span>
+        <p class="q-enunciado">Um Ministro do TST nega monocraticamente o AI por entender que a matéria não possui 'transcendência jurídica'. Cabe recurso de Agravo Interno para a Turma?</p>
+        <button class="q-opcao" onclick="responder(this,'certa','Art. 896-A, §4º da CLT: a decisão de transcendência negativa em AI é irrecorrível no TST.')">A) Não. É irrecorrível no âmbito do TST conforme o Art. 896-A, §4º da CLT.</button>
+        <button class="q-opcao" onclick="responder(this,'errada','A trava da Reforma de 2017 impede o agravo neste caso.')">B) Sim, para garantir o princípio do Colegiado.</button>
+        <div class="q-feedback"></div>
+    </div>
+</div>
+
+<!-- QUESTÃO 7 -->
+<div class="slide pratica">
+    <div class="slide-header"><div class="slide-title">Questão 07: O Erro de Cálculo</div></div>
+    <div class="questao-box">
+        <span class="caso-tag">Cenário:</span>
+        <p class="q-enunciado">O advogado faz o depósito do AI, mas por um erro de arredondamento, faltam R$ 5,00 para atingir os 50% exigidos. Qual a conduta do Relator?</p>
+        <button class="q-opcao" onclick="responder(this,'errada','A OJ 140 veda a deserção imediata em caso de insuficiência.')">A) Declarar o recurso deserto imediatamente.</button>
+        <button class="q-opcao" onclick="responder(this,'certa','OJ 140 da SDI-1: deve-se dar 5 dias para complementar a insuficiência.')">B) Conceder 5 dias para a complementação do valor (OJ 140 da SDI-1).</button>
+        <div class="q-feedback"></div>
+    </div>
+</div>
+
+<!-- QUESTÃO 8 -->
+<div class="slide pratica">
+    <div class="slide-header"><div class="slide-title">Questão 08: AI na Execução</div></div>
+    <div class="questao-box">
+        <span class="caso-tag">Cenário:</span>
+        <p class="q-enunciado">Na fase de execução, quem deve arcar com as custas do Agravo de Instrumento?</p>
+        <button class="q-opcao" onclick="responder(this,'errada','Na execução, o ônus é sempre do executado ao final.')">A) O agravante, no ato da interposição.</button>
+        <button class="q-opcao" onclick="responder(this,'certa','Art. 789-A da CLT: as custas na execução são pagas ao final pelo executado.')">B) O executado, ao final do processo (Art. 789-A da CLT).</button>
+        <div class="q-feedback"></div>
+    </div>
+</div>
+
+<!-- QUESTÃO 9 -->
+<div class="slide pratica">
+    <div class="slide-header"><div class="slide-title">Questão 09: Embargos de Declaração</div></div>
+    <div class="questao-box">
+        <span class="caso-tag">Cenário:</span>
+        <p class="q-enunciado">Cabe interposição de Embargos de Declaração contra uma decisão de Turma do TST que negou provimento ao Agravo de Instrumento?</p>
+        <button class="q-opcao" onclick="responder(this,'certa','EDs cabem contra qualquer decisão judicial para sanar omissão, contradição ou obscuridade.')">A) Sim, para sanar eventual omissão, contradição ou obscuridade.</button>
+        <button class="q-opcao" onclick="responder(this,'errada','EDs são a única via possível contra decisões colegiadas de AI.')">B) Não, pois o julgamento do AI encerra a jurisdição.</button>
+        <div class="q-feedback"></div>
+    </div>
+</div>
+
+<!-- QUESTÃO 10 -->
+<div class="slide pratica">
+    <div class="slide-header"><div class="slide-title">Questão 10: Teto do Depósito</div></div>
+    <div class="questao-box">
+        <span class="caso-tag">Cenário:</span>
+        <p class="q-enunciado">Se a soma do depósito já feito no RO com os 50% exigidos para o AI ultrapassar o valor total da condenação, o que deve ser feito?</p>
+        <button class="q-opcao" onclick="responder(this,'errada','O depósito visa garantir o valor da dívida, não ultrapassá-lo.')">A) Deve-se pagar o valor total exigido pelo TST mesmo assim.</button>
+        <button class="q-opcao" onclick="responder(this,'certa','O limite do depósito recursal é sempre o valor total da condenação.')">B) O depósito do AI fica limitado ao saldo remanescente da condenação.</button>
+        <div class="q-feedback"></div>
+    </div>
+</div>
+
+<div class="slide capa">
+    <div class="capa-inner">
+        <div class="capa-title">Simulado Finalizado!</div>
+        <div class="author">Prof. Adriano Március de Souza</div>
+        <div class="badge">Domínio Técnico: Agravo de Instrumento</div>
+    </div>
+</div>
+
+<div id="nav">
+    <button class="nav-btn" onclick="prevSlide()">‹</button>
+    <span id="slide-counter">1 / 12</span>
+    <button class="nav-btn" onclick="nextSlide()">›</button>
+</div>
+
+<script>
+let current = 0;
+const slidesList = document.querySelectorAll(".slide");
+const totalSlides = slidesList.length;
+const counter = document.getElementById("slide-counter");
+const progressBar = document.getElementById("progress-bar");
+
+function showSlide(i) {
+    slidesList.forEach(s => s.classList.remove("active"));
+    slidesList[i].classList.add("active");
+    current = i;
+    counter.textContent = (current + 1) + " / " + totalSlides;
+    progressBar.style.width = ((current + 1) / totalSlides * 100) + "%";
+}
+
+function nextSlide() { if (current < totalSlides - 1) showSlide(current + 1); }
+function prevSlide() { if (current > 0) showSlide(current - 1); }
+
+function responder(btn, tipo, feedback) {
+    const box = btn.closest('.questao-box');
+    if (box.dataset.respondido) return;
+    box.dataset.respondido = "1";
+    btn.classList.add(tipo);
+    const fbDiv = box.querySelector('.q-feedback');
+    fbDiv.textContent = feedback;
+    fbDiv.style.display = 'block';
+    fbDiv.style.background = tipo === 'certa' ? 'rgba(34,197,94,0.1)' : 'rgba(239,68,68,0.1)';
+    fbDiv.style.color = tipo === 'certa' ? '#86efac' : '#fca5a5';
+}
+
+document.addEventListener("keydown", e => {
+    switch(e.key){
+        case "ArrowRight": case "PageDown": case " ": nextSlide(); break;
+        case "ArrowLeft":  case "PageUp":             prevSlide(); break;
+    }
+});
+
+const cur = document.getElementById("cursor");
+document.addEventListener("mousemove", e => {
+    cur.style.left = e.clientX - 7 + "px";
+    cur.style.top  = e.clientY - 7 + "px";
+});
+document.addEventListener("mousedown", () => cur.classList.add("big"));
+document.addEventListener("mouseup",   () => cur.classList.remove("big"));
+
+window.onload = () => showSlide(0);
+</script>
+</body>
+</html>
